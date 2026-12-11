@@ -21,9 +21,10 @@ Enpresaren azpiegitura **4 sare desberdinetan** eta **3 bideratzailetan** banatu
 | **Bezeroak Sarea** | R1 — D-Link | 20 | `192.168.2.128/27` | `255.255.255.224` | `.129` – `.158` (30) | `.159` | `192.168.2.129` |
 | **Inprimagailuak (Wi-Fi)** | R2 — Linksys | 10 | `192.168.2.160/28` | `255.255.255.240` | `.161` – `.174` (14) | `.175` | `192.168.2.161` |
 
-### 1.2. IP finkoen esleipena (IT sarea — `192.168.2.0/25`)
+### 1.2. IP finkoen esleipena
 
-- **MikroTik (WAN — `ether1`):** `192.168.70.9/24` (PE: `192.168.70.254`)
+- **MikroTik (WAN — `ether1`, VLAN 70):** `192.168.70.9/24` (PE: `192.168.70.254`)
+- **IsardVDI — Web Zerbitzaria (VLAN 70):** `192.168.70.59/24` (PE: `192.168.70.254`)
 - **MikroTik (LAN — `bridge`):** `192.168.2.126/25`
 - **R1 — D-Link (WAN):** `192.168.2.1/25` (PE: `192.168.2.126`)
 - **R2 — Linksys (WAN):** `192.168.2.2/25` (PE: `192.168.2.126`)
@@ -32,8 +33,7 @@ Enpresaren azpiegitura **4 sare desberdinetan** eta **3 bideratzailetan** banatu
 
 ### 1.3. Topologiaren eskema
 
-<!-- Gehitu hemen sarearen eskemaren irudia -->
-![Sarearen eskema](Argazkiak%20Sareak/eskema.png)
+![Sarearen eskema](Argazkiak%20Sareak/11%20Eskema.png)
 
 ---
 
