@@ -52,6 +52,7 @@ ul {
     margin-top: 5%;
     color: rgb(224, 10, 10);
     font-size: 46px;
+    
 }
 
 .h2 {
@@ -167,6 +168,8 @@ footer {
     width: 200px;
     border-radius: 8px;
     border: 2px solid rgb(142, 177, 199);
+    box-shadow: 10px 8px 12px rgb(249, 0, 0);
+    width:min-content
 }
 
 .pelikula_Posicion {
@@ -190,9 +193,15 @@ footer {
 .h2Pelikula {
     margin-top: 40px;
     text-align: center;
+    justify-content: center;
     color: rgb(234, 228, 228);
     font-size: 24px;
-    margin-left: 5%;
+    margin-left: 10px;
+    margin-right: 10px;
+    min-width: 100%;
+    width: 0;
+    height: 40px;
+    
 }
 
 .h2Pelikula:hover {
@@ -226,4 +235,5 @@ footer {
 .pelikula img:hover {
     transform: scale(1.03);
     cursor: pointer;
+    transition: transform 0.3s ease;
 }
