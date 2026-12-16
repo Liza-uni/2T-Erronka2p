@@ -14,7 +14,18 @@
     text-align: center;
     margin: 0 auto;
     width: 35%;
+}
 
+.navA{
+    list-style-type: none;
+    padding: 10px;
+    background-color: #000000;
+    justify-content: center;
+    display: flex;
+    text-align: center;
+    margin: 0 auto;
+    width: 35%;
+    margin-bottom: 5%;
 }
 
 .a {
@@ -28,6 +39,20 @@
 }
 
 .a:hover {
+    color: #dd1717;
+    cursor: pointer;
+}
+
+.aA {
+    display: block;
+    color: rgb(119, 74, 74);
+    text-align: left;
+    padding: 20px;
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.aA:hover {
     color: #dd1717;
     cursor: pointer;
 }
@@ -145,7 +170,7 @@ button:hover {
 }
 
 footer {
-    background-color: #000000;
+    background-color: #2f2d2d;
     color: rgb(224, 10, 10);
     text-align: center;
     padding: 10px;
@@ -220,6 +245,7 @@ footer {
     gap: 5%; 
     margin-right: 5%;
     margin-left: 5%;
+    margin-bottom: 10%;
 }
 
 .table:hover {
