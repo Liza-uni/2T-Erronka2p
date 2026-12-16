@@ -1,0 +1,224 @@
+.body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+}
+
+.nav{
+    list-style-type: none;
+    padding: 10px;
+    background-color: #000000;
+    justify-content: center;
+    display: flex;
+    text-align: center;
+    margin: 0 auto;
+    width: 35%;
+
+}
+
+.a {
+    display: block;
+    color: rgb(255, 255, 255);
+    text-align: left;
+    padding: 20px;
+    text-decoration: none;
+    font-size: 30px;
+
+}
+
+.a:hover {
+    color: #dd1717;
+    cursor: pointer;
+}
+
+.p {
+    margin: 20px;
+    font-size: 18px;
+    color: rgb(213, 196, 196);
+}
+
+ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    color: rgb(213, 196, 196);
+    padding: 30px;
+    margin-right: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.h1 {
+    text-align: center;
+    margin-top: 5%;
+    color: rgb(224, 10, 10);
+    font-size: 46px;
+}
+
+.h2 {
+    margin-top: 20px;
+    text-align: center;
+    color: rgb(234, 228, 228);
+    font-size: 24px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.h3 {
+    margin-top: 20px;
+    text-align: center;
+    color: rgb(234, 228, 228);
+    font-size: 20px;
+}
+
+.kutxa {
+    width: 100%;
+    max-width: 420px;
+    background: #222;
+    padding: 25px;
+    border-radius: 8px;
+    margin-left: 5%;
+}
+
+.kutxa h2 { 
+    margin-top: 0; 
+}
+
+button {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    margin-left: 5%;
+    margin-right: auto;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    background: #e50914;
+    border: none;
+    border-radius: 4px;
+    width: 200px;
+}
+
+button:hover {
+    color: #000000; 
+    cursor: pointer;
+}
+
+/*js alerten estiloa */
+
+.alerta {
+    margin-top: 15px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    border-left: 5px solid;
+}
+
+.alerta.ok { 
+    background: #1e3a24; 
+    border-color: #3fb950; 
+    width: 200px;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    margin-left: 5%;
+}
+
+.alerta.errorea { 
+    background: #4a1c1c;
+    border-color: #f85149; 
+    width: 200px;
+    text-align: center;
+    margin-left: 5%;
+}
+
+.ezkutatuta { display: none; 
+}
+
+.guztira {
+    margin-top: 20px;
+    font-size: 1.3rem;
+    text-align: right; 
+    color: rgb(224, 10, 10);
+    margin-right: 10%;
+}
+
+footer {
+    background-color: #000000;
+    color: rgb(224, 10, 10);
+    text-align: center;
+    padding: 10px;
+    margin-top: 5%;
+    bottom: 0;
+    width: 100%;
+}
+
+.filmak, .dokumentalak, .serieak {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: rgb(254, 254, 254);
+    margin-left: 5%;
+    margin-top: 4%;
+}
+
+.pelikula img {
+    color: rgb(142, 177, 199);
+    height: 300px;
+    width: 200px;
+    border-radius: 8px;
+    border: 2px solid rgb(142, 177, 199);
+}
+
+.pelikula_Posicion {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 20px;
+    margin-left: 5%;
+    margin-top: 4%;
+    flex-wrap: wrap;
+}
+
+.subtitulo {
+    margin-top: 10px;
+    font-size: 1.8rem;
+    color: rgb(142, 177, 199);
+    text-align: center;
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+
+.h2Pelikula {
+    margin-top: 40px;
+    text-align: center;
+    color: rgb(234, 228, 228);
+    font-size: 24px;
+    margin-left: 5%;
+}
+
+.h2Pelikula:hover {
+    color: rgb(224, 10, 10);
+    cursor: pointer;
+}
+
+.table {
+    border: 1px solid rgb(255, 255, 255);
+    background-color: rgba(210, 4, 4, 0.571);
+}
+
+.SectionTable {
+    display: flex;
+    justify-content: center;
+    gap: 5%; 
+    margin-right: 5%;
+    margin-left: 5%;
+}
+
+.table:hover {
+    cursor: pointer;
+    transform: scale(1.03);
+}
+
+.linkHarpidetza {
+    width: 30%;
+    text-decoration: none;
+}
