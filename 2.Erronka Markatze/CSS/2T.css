@@ -222,3 +222,8 @@ footer {
     width: 30%;
     text-decoration: none;
 }
+
+.pelikula img:hover {
+    transform: scale(1.03);
+    cursor: pointer;
+}
