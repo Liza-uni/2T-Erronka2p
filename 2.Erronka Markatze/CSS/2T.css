@@ -190,7 +190,7 @@ footer {
 .pelikula img {
     color: rgb(142, 177, 199);
     height: 300px;
-    width: 200px;
+    width: 100px;
     border-radius: 8px;
     border: 2px solid rgb(142, 177, 199);
     box-shadow: 10px 8px 12px rgb(249, 0, 0);
@@ -262,4 +262,12 @@ footer {
     transform: scale(1.03);
     cursor: pointer;
     transition: transform 0.3s ease;
+}
+
+.docFoto {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid rgb(142, 177, 199);
+    box-shadow: 10px 8px 12px rgb(249, 0, 0);
 }
