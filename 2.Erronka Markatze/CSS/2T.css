@@ -58,6 +58,7 @@
 }
 
 .p {
+    font-family: Arial, sans-serif;
     margin: 20px;
     font-size: 18px;
     color: rgb(213, 196, 196);
@@ -90,10 +91,17 @@ ul {
 }
 
 .h3 {
-    margin-top: 20px;
-    text-align: center;
+    font-family: Arial, sans-serif;
+    margin-top: 40px;
+    text-align: left;
+    margin-left: 5%;
     color: rgb(234, 228, 228);
     font-size: 20px;
+}
+
+.h3:hover {
+    color: rgb(224, 10, 10);
+    cursor: pointer;
 }
 
 .kutxa {
@@ -138,24 +146,15 @@ button:hover {
     border-left: 5px solid;
 }
 
-.alerta.ok { 
-    background: #1e3a24; 
-    border-color: #3fb950; 
-    width: 200px;
-    text-align: center;
-    color: rgb(255, 255, 255);
-    font-weight: bold;
-    font-size: 18px;
-    font-family: Arial, sans-serif;
-    margin-left: 5%;
-}
 
-.alerta.errorea { 
+
+.alertaErrorea { 
     background: #4a1c1c;
     border-color: #f85149; 
     width: 200px;
     text-align: center;
     margin-left: 5%;
+    color: rgb(244, 242, 242);
 }
 
 .ezkutatuta { display: none; 
@@ -265,9 +264,18 @@ footer {
 }
 
 .docFoto {
-    width: 100%;
+    width: auto;
     height: auto;
     border-radius: 8px;
     border: 2px solid rgb(142, 177, 199);
     box-shadow: 10px 8px 12px rgb(249, 0, 0);
+}
+
+.docFotoPosicion {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 20px;
+    margin-left: 5%;
+    margin-top: 4%;
+    flex-wrap: wrap;
 }

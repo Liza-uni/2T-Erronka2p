@@ -1,6 +1,7 @@
-var plana = prompt("Aukeratu harpidetza plana: 1 - Basic (5.99€/hilabete), 2 - Pro (11.99€/hilabete), 3 - Premium (18.99€/hilabete)");
+var plana = prompt("Aukeratu harpidetza plana: 1 - Basic (5.99€/hilabete), 2 - Pro (11.99€/hilabete), 3 - Premium (18.99€/hilabete) (Sartu 1, 2 edo 3):");
 var hilabeteak = parseInt(prompt("Zenbat hilabetez nahi duzu harpidetza?"));
 var guztira = 0;
+var errorea = false;
 
 if (plana == "1") {
   guztira = 5.99 * hilabeteak;
@@ -19,7 +20,8 @@ if (plana == "3") {
 
 if (plana != "1" && plana != "2" && plana != "3") {
   alert("Errorea: Aukeratutako plana ez da zuzena.");
+  errorea = true;
 }
 
-document.write("<button onclick='location.reload()'>Berriz kalkulatu</button>");
 document.write("<p class='h3'>Harpidetzaren kostua: " + guztira + "€</p>");
+document.write("<button onclick='location.reload()'>Berriz kalkulatu</button>");
