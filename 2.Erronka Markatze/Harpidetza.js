@@ -1,34 +1,25 @@
-// PREZIOAK
-var BasicP = 5.99;
-var ProP = 11.99;
-var PremiumP = 18.99;
+var plana = prompt("Aukeratu harpidetza plana: 1 - Basic (5.99€/hilabete), 2 - Pro (11.99€/hilabete), 3 - Premium (18.99€/hilabete)");
+var hilabeteak = parseInt(prompt("Zenbat hilabetez nahi duzu harpidetza?"));
+var guztira = 0;
 
-// Erabiltzaileak eskuz sartzen ditu unitateak
-var Basic = parseInt(prompt("Zenbat hilabete/Basic? (" + BasicP + " €/u)"));
-var Pro = parseInt(prompt("Zenbat hilabete/Pro? (" + ProP + " €/u)"));
-var Premium = parseInt(prompt("Zenbat hilabete/Premium? (" + PremiumP + " €/u)")); 
-
-// Erroreak eta balioak egiaztatu, negatiboa badago edo ez bada zenbaki bat, errore mezua erakutsi. Bestela, errorea false moduan azalduko da.
-var error = isNaN(Basic) || isNaN(Pro) || isNaN(Premium) || Basic < 0 || Pro < 0 || Premium < 0;
-var vacio = Basic + Pro + Premium === 0;
-
-// Alerta motak
-if (error) {
-    document.write("<div class='alerta errorea'>Zenbaki baliozkoak sartu behar dituzu (0 edo gehiago).</div>");
+if (plana == "1") {
+  guztira = 5.99 * hilabeteak;
+  alert("Basic plana aukeratu duzu. Kostu totala: " + guztira + "€");
 }
 
-if (!error && vacio) {
-    document.write("<div class='alerta errorea'>Aukeratu gutxienez elementu bat.</div>");
+if (plana == "2") {
+  guztira = 11.99 * hilabeteak;
+  alert("Pro plana aukeratu duzu. Kostu totala: " + guztira + "€");
 }
 
-if (!error && !vacio) {
-    var total = (Basic * BasicP) + (Pro * ProP) + (Premium * PremiumP);
+if (plana == "3") {
+  guztira = 18.99 * hilabeteak;
+  alert("Premium plana aukeratu duzu. Kostu totala: " + guztira + "€");
+}
 
-    document.write("<div class='alerta ok'>Prezioa kalkulatu da!</div>");
-    document.write("<p class='filmak'>Basic: " + Basic + " x " + BasicP + " €</p>");
-    document.write("<p class='dokumentalak'>Pro: " + Pro + " x " + ProP + " €</p>");
-    document.write("<p class='serieak'>Premium: " + Premium + " x " + PremiumP + " €</p>");
-    document.write("<p class='guztira'>Guztira: <strong>" + total.toFixed(2) + " €/hilabetero</strong></p>");
+if (plana != "1" && plana != "2" && plana != "3") {
+  alert("Errorea: Aukeratutako plana ez da zuzena.");
 }
 
 document.write("<button onclick='location.reload()'>Berriz kalkulatu</button>");
+document.write("<p class='h3'>Harpidetzaren kostua: " + guztira + "€</p>");
