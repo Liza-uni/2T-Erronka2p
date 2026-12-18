@@ -292,13 +292,72 @@ R2 bideratzailean konektatutako ekipoak honako parametroak jaso ditu DHCP bidez:
 
 ---
 
-## 5. Konektibitate-probak eta egiaztapenak
+## 5. Mercusys AC12 sarbide-puntua (AP modua — Wi-Fi sistema)
 
-Azpiegitura osoa martxan jarri ondoren, ondorengo egiaztapenak egingo dira errubrikako baldintza guztiak osatzeko:
+R2 bideratzaileak (`Linksys WRT54GS`) haririk gabeko irrati zaharra zuenez eta mugikor modernoekin DHCP arazoak ematen zituenez, **Mercusys AC12** gailua **Access Point (AP) moduan** konfiguratu da eta R2 bideratzailearen LAN portu batera konektatu da. Horrela, enuntziatuak eskatzen duen sarbide-puntu dedikatua (*"Unify edo beste AP bat"*) betetzen da, NAT gehigarririk sortu gabe eta R2-ren `192.168.2.160/28` azpisarearen barruan lan eginez.
 
-- **Azpisareen arteko `ping` probak:** IT (`192.168.2.0/25`) ↔ Bezeroak (`192.168.2.128/27`) ↔ Inprimagailuak (`192.168.2.160/28`).
-- **Internetera eta IsardVDI-ra sarbidea:** `ping 8.8.8.8`, `ping google.com` eta `ping 192.168.70.59` (IsardVDI Web Zerbitzaria).
-- **Wireshark kapturak:** trafikoaren eta NAT / EZ-NAT funtzionamenduaren azterketa.
-- **Mugikorren integrazioa:** gailu mugikor bat `2T-SISA` Wi-Fi sarera konektatuta (`192.168.2.16x`).
+### 5.1. Funtzionamendu-modua (`System → Operation Mode`)
 
-<!-- Gehitu hemen ping, Wireshark, Isard eta mugikorraren ebidentzia-kapturak -->
+- **Operation Mode:** `Access Point Mode (Current)`
+
+![Mercusys AC12 AP modua](Argazkiak%20Sareak/14%20AP%20mode.png)
+
+### 5.2. Haririk gabeko sarearen konfigurazioa (`Wireless`)
+
+- **Banda:** `2.4GHz` (`Enable`)
+- **SSID (Sarearen izena):** `2T-SISA`
+- **Security:** `WPA/WPA2-Personal` (`WPA2-PSK` / `AES`)
+- **Password:** `PrietoSISA1`
+- **Transmit Power:** `High` | **Mode:** `802.11b/g/n mixed`
+
+![Mercusys AC12 Wi-Fi konfigurazioa](Argazkiak%20Sareak/13%20Mercusys%20wifi.png)
+
+---
+
+## 6. IsardVDI Web Zerbitzariaren integrazioa (Cloud — VLAN 70)
+
+**IsardVDI** plataforman (`cloud.uni.eus`) **Ubuntu 20.04.3 LTS** makina birtuala (`2 Erronka`) sortu eta enpresaren **Gelako Sarean (VLAN 70)** integratu da, bertan **UniFlix** webgune estatikoa ostatatzeko.
+
+### 6.1. IP estatikoaren konfigurazioa (Netplan)
+
+`enp1s0` interfazea Netplan bidez konfiguratu da IP estatikoarekin:
+
+- **IP helbidea:** `192.168.70.59/24`
+- **Atebidea (Gateway):** `192.168.70.254`
+- **DNS zerbitzariak:** `8.8.8.8`, `1.1.1.1`
+
+`sudo netplan apply` exekutatu ondoren, `ip a` komandoarekin `enp1s0` interfazea **`UP`** egoeran eta `192.168.70.59/24` helbidearekin dagoela egiaztatu da:
+
+![IsardVDI Ubuntu ip a egiaztapena](Argazkiak%20Sareak/ISARD/1%20ip%20a.png)
+
+### 6.2. Apache2 web zerbitzaria eta UniFlix webgunea
+
+1. **Apache2** instalatu eta martxan jarri da (`sudo apt update && sudo apt install apache2 -y`).
+2. **UniFlix** webgunearen fitxategiak (`index.html`, gainontzeko `.html` eta `.js` fitxategiak, `CSS/` eta `IMG/` karpetak) `/var/www/html/` karpetara igo dira.
+3. Apache zerbitzariak baliabide guztiak ondo zerbitzatzeko baimenak esleitu dira (`sudo chown -R www-data:www-data /var/www/html` eta `sudo chmod -R 755 /var/www/html`).
+4. MikroTik bideratzailearen NAT konfigurazioari esker, barneko azpisare guztietatik (**IT**, **Bezeroak** eta **Inprimagailuak Wi-Fi**) **`http://192.168.70.59`** helbidera zuzenean sar daiteke.
+
+---
+
+## 7. Konektibitate-probak eta Wireshark bidezko egiaztapenak
+
+Azpiegitura osoa martxan jarri ondoren, **Wireshark** bidez (`icmp` iragazkiarekin) barneko azpisareen arteko komunikazioa (`EZ-NAT`) eta **IsardVDI** zerbitzarirako konexioa (`NAT`) egiaztatu dira.
+
+### 7.1. Azpisareen arteko `ping` eta EZ-NAT egiaztapena (IT ↔ Bezeroak / Inprimagailuak)
+
+IT sareko ekipo batetik (`192.168.2.120`) bi azpisareetako ekipoetara `ping` probak egin dira:
+
+- **Inprimagailuak / Wi-Fi sarea (R2):** `192.168.2.120` ↔ `192.168.2.168` (`Echo request` eta `Echo reply`, `ttl=127`).
+- **Bezeroak sarea (R1):** `192.168.2.120` ↔ `192.168.2.131` (`Echo request` eta `Echo reply`, `ttl=127`).
+
+Kapturan argi ikusten da erantzun-paketeak azpisare bakoitzeko **benetako IP pribatuekin** itzultzen direla (`.168` eta `.131`), eta MikroTik bideratzaileak (`192.168.2.126`) bideratze-eskaerak kudeatzen dituela (`ICMP Redirect`), horrela R1 eta R2 bideratzaileak **NAT gabe (`EZ-NAT`)** lanean ari direla frogatuz.
+
+![Wireshark ping IT saretik R1 eta R2 sareetara](Argazkiak%20Sareak/Wreshark/1%20ping%20mikrotiketik%20beste%202%20sareetara.png)
+
+---
+
+### 7.2. IsardVDI zerbitzarirako konexioaren egiaztapena (NAT — VLAN 70)
+
+IT sareko ekipotik (`192.168.2.120`) **IsardVDI** plataformako Ubuntu web zerbitzarira (`192.168.70.59`, VLAN 70) `ping` proba egin da. Pakete guztiek `Echo (ping) reply` erantzun zuzena jaso dute (`ttl=63`, Linux zerbitzaria MikroTik bideratzailearen NAT irteeraren bidez), barneko sareetatik Cloud sistemara eta **UniFlix** webgunera (`http://192.168.70.59`) sarbide osoa dagoela egiaztatuz.
+
+![Wireshark ping IsardVDI zerbitzarira](Argazkiak%20Sareak/Wreshark/2%20ping%20isard.png)
