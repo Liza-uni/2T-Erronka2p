@@ -56,3 +56,11 @@
 | **Erronka bera** | *(Amaieran betetzeko)* |
 | **Irakasle-taldea** | *(Amaieran betetzeko)* |
 | **Ikasle-taldea** | *(Amaieran betetzeko)* |
+
+---
+
+## Webgunea eta GitHub Pages
+
+- **GitHub Pages (Dokumentazioa):** [liza-uni.github.io/2T-Erronka2p](https://liza-uni.github.io/2T-Erronka2p/)
+- **UniFlix Webgunea (GitHub Pages):** [UniFlix ireki](https://liza-uni.github.io/2T-Erronka2p/2.Erronka%20Markatze/2T.html)
+- **Web Zerbitzaria (IsardVDI):** `http://192.168.70.59`
