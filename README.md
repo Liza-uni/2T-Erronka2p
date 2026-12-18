@@ -1,66 +1,27 @@
-# 2. Erronka — UniFlix (2. Taldea · SISA 1)
+# 2. Erronka — UniFlix (2. Taldea)
 
-**UniFlix** streaming plataformaren enpresa-azpiegitura osoaren diseinua, ezarpena eta dokumentazio teknikoa (**SISA 1 — 2. Erronka**).
+<div style="border: 2px solid #2b2d42; border-radius: 12px; padding: 18px; background: #f8f9fa; text-align: center; margin: 20px 0;">
+  <p style="margin: 0 0 12px 0; font-weight: 700; font-size: 1.05em; color: #1f2937;">Dokumentazioa</p>
+  <p style="margin: 0; line-height: 2.6;">
+    <a href="https://liza-uni.github.io/2T-Erronka2p/Sareak_Dokumentazioa.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Sareak</a>
+    <a href="https://liza-uni.github.io/2T-Erronka2p/Sistemak_Dokumentazioa.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Sistemak</a>
+    <a href="https://liza-uni.github.io/2T-Erronka2p/DatuBaseak_Dokumentazioa.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Datu-Baseak</a>
+    <a href="https://liza-uni.github.io/2T-Erronka2p/Markatze_Dokumentazioa.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Markatze</a>
+    <a href="https://github.com/Liza-uni/2T-Erronka2p/tree/main/Digitalizazioa" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Digitalizazioa</a>
+  </p>
+</div>
 
----
+## Sarrera
 
-## Taldekideak eta moduluen banaketa
+Ongi etorri **SISA 1** zikloko **2. Erronkaren** biltegira. Proiektu honetan **UniFlix** streaming plataformaren enpresa-azpiegitura osoa diseinatu, ezarri eta dokumentatu dugu, modulu guztietako lanak integratuz.
 
-| Taldekidea | Modulu nagusia | Dokumentazioa |
-| :--- | :--- | :--- |
-| **Iñigo** | Sistema Eragileen Ezartzea (SEE) | [Sistemak_Dokumentazioa.md](Sistemak_Dokumentazioa.md) |
-| **Unai** | Datu-baseak Kudeatzea (MySQL / MariaDB) | [DatuBaseak_Dokumentazioa.md](DatuBaseak_Dokumentazioa.md) |
-| **Asier eta Dani** | Markatze Lengoaiak (Webgunea) | [Markatze_Dokumentazioa.md](Markatze_Dokumentazioa.md) · [UniFlix Webgunea ireki](2.Erronka%20Markatze/2T.html) |
-| **Asier eta Dani** | Digitalizazioa (Digitalizazio Plana) | [`Digitalizazioa/`](Digitalizazioa/) *(dokumentu independentea)* |
-| **Talde osoa** | Sareak Planifikatzea eta Administratzea | [Sareak_Dokumentazioa.md](Sareak_Dokumentazioa.md) |
+**Taldekideak:** Iñigo, Unai, Asier eta Dani.
 
----
-
-## Azpiegituraren laburpena
-
-| Zerbitzua / Ekipoa | Sarea | IP Helbidea | Oharrak |
-| :--- | :--- | :--- | :--- |
-| **MikroTik RB5009UG+S+IN** | WAN (VLAN 70) / IT Sarea | `192.168.70.9/24` · `192.168.2.126/25` | Bideratzaile nagusia (**NAT**) |
-| **R1 — Linksys WRT54GL** | Bezeroak (`192.168.2.128/27`) | `192.168.2.129/27` | **EZ-NAT**, gehienez 20 ekipo |
-| **R2 — Linksys WRT54GS** | Inprimagailuak Wi-Fi (`192.168.2.160/28`) | `192.168.2.161/28` | **EZ-NAT + Wi-Fi (`2T-SISA`)**, gehienez 10 ekipo |
-| **Windows Server 2025 (`ARTABURU`)** | IT Sarea (`192.168.2.0/25`) | `192.168.2.3/25` | AD DS (`liza.local`), DNS, RAID 5, GPO, Backups, WSUS, WDS |
-| **IsardVDI — Web Zerbitzaria** | Gelako Sarea (VLAN 70) | `192.168.70.59/24` | UniFlix webgune estatikoa (HTML, CSS, JS) |
-| **MySQL / MariaDB Zerbitzaria** | Gelako / Enpresa Sarea | — | UniFlix datu-base erlazionala |
+Modulu bakoitzaren garapen teknikoa, konfigurazioak eta ebidentziak goiko botoietan aurkituko dituzu.
 
 ---
 
-## Biltegiaren egitura
+## Estekak
 
-```text
-2T-Erronka2/
-├── README.md                       # Proiektuaren aurkibide nagusia
-├── Sareak_Dokumentazioa.md         # Sareak moduluaren dokumentazioa
-├── Sistemak_Dokumentazioa.md       # Sistema Eragileak moduluaren dokumentazioa
-├── DatuBaseak_Dokumentazioa.md     # Datu-baseak moduluaren dokumentazioa
-├── Markatze_Dokumentazioa.md       # Markatze Lengoaiak moduluaren dokumentazioa
-├── 2.Erronka Markatze/             # UniFlix webgunearen kodea (HTML, CSS, JS, IMG)
-├── Digitalizazioa/                 # Enpresaren Digitalizazio Plana (formatu profesionala)
-├── Argazkiak Sareak/               # Sareak moduluaren ebidentziak
-├── Argazkiak Sistemak/             # Sistema Eragileak moduluaren ebidentziak
-└── Argazkiak DatuBaseak/           # Datu-baseak moduluaren ebidentziak
-```
-
----
-
-## Erronkaren ebaluazioa — Hobekuntza eremuak
-
-| Atala | Balorazioa eta hobekuntza-proposamenak |
-| :--- | :--- |
-| **Denborak** | *(Amaieran betetzeko)* |
-| **Baliabideak** | *(Amaieran betetzeko)* |
-| **Erronka bera** | *(Amaieran betetzeko)* |
-| **Irakasle-taldea** | *(Amaieran betetzeko)* |
-| **Ikasle-taldea** | *(Amaieran betetzeko)* |
-
----
-
-## Webgunea eta GitHub Pages
-
-- **GitHub Pages (Dokumentazioa):** [liza-uni.github.io/2T-Erronka2p](https://liza-uni.github.io/2T-Erronka2p/)
-- **UniFlix Webgunea (GitHub Pages):** [UniFlix ireki](https://liza-uni.github.io/2T-Erronka2p/2.Erronka%20Markatze/2T.html)
-- **Web Zerbitzaria (IsardVDI):** `http://192.168.70.59`
+- **GitHub Pages:** <a href="https://liza-uni.github.io/2T-Erronka2p/" target="_blank" rel="noopener noreferrer">liza-uni.github.io/2T-Erronka2p</a>
+- **UniFlix Webgunea:** <a href="https://liza-uni.github.io/2T-Erronka2p/2.Erronka%20Markatze/2T.html" target="_blank" rel="noopener noreferrer">UniFlix ireki</a>
