@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | **Iñigo** | Sistema Eragileen Ezartzea (SEE) | [Sistemak_Dokumentazioa.md](Sistemak_Dokumentazioa.md) |
 | **Unai** | Datu-baseak Kudeatzea (MySQL / MariaDB) | [DatuBaseak_Dokumentazioa.md](DatuBaseak_Dokumentazioa.md) |
-| **Asier eta Dani** | Markatze Lengoaiak (Webgunea) | [Markatze_Dokumentazioa.md](Markatze_Dokumentazioa.md) · [`2.Erronka Markatze/`](2.Erronka%20Markatze/) |
+| **Asier eta Dani** | Markatze Lengoaiak (Webgunea) | [Markatze_Dokumentazioa.md](Markatze_Dokumentazioa.md) · [UniFlix Webgunea ireki](2.Erronka%20Markatze/2T.html) |
 | **Asier eta Dani** | Digitalizazioa (Digitalizazio Plana) | [`Digitalizazioa/`](Digitalizazioa/) *(dokumentu independentea)* |
 | **Talde osoa** | Sareak Planifikatzea eta Administratzea | [Sareak_Dokumentazioa.md](Sareak_Dokumentazioa.md) |
 
